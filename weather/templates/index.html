@@ -1,0 +1,97 @@
+<!--<!DOCTYPE html>
+<html>
+<head>
+
+<title>Weather App</title>
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Weather App</h1>
+
+<form method="post">
+
+{% csrf_token %}
+
+<input type="text" name="city" placeholder="Enter city name">
+
+<button type="submit">Search</button>
+
+</form>
+
+{% if error %}
+<p>{{ error }}</p>
+{% endif %}
+
+{% if weather %}
+
+<h2>{{ weather.city }}</h2>
+
+<p>Temperature : {{ weather.temperature }} °C</p>
+<p>Humidity : {{ weather.humidity }} %</p>
+<p>Wind Speed : {{ weather.wind }} m/s</p>
+<p>Weather : {{ weather.description }}</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="card">
+
+<h1>🌤 Weather App</h1>
+
+<form method="post">
+{% csrf_token %}
+
+<input type="text" name="city" placeholder="Enter city name">
+<button type="submit">Search</button>
+
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if weather %}
+
+<div class="weather-info">
+
+<h2>{{ weather.city }}</h2>
+
+<p>🌡 Temperature : <span>{{ weather.temperature }} °C</span></p>
+<p>💧 Humidity : <span>{{ weather.humidity }} %</span></p>
+<p>🌬 Wind Speed : <span>{{ weather.wind }} m/s</span></p>
+<p>☁ Weather : <span>{{ weather.description }}</span></p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
